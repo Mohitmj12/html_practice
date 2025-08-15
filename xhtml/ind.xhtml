@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <meta charset="UTF-8">
+    <title>HTML vs. XHTML</title>
+</head>
+
+<body>
+
+    <h1>HTML vs. XHTML Demo</h1>
+
+    <!-- This will work in HTML but fail in XHTML -->
+    <p>This paragraph is missing a closing tag.
+
+        <br> <!-- This is not self-closing, valid in HTML but invalid in XHTML -->
+
+        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google Logo">
+        <!-- Not self-closed -->
+
+        <script>
+            document.write("<p style='color:green;'>This script works in HTML.</p>");
+        </script>
+
+</body>
+
+</html>

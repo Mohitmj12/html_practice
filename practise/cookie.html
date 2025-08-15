@@ -1,0 +1,117 @@
+
+
+<?php
+session_start();
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $_SESSION['username'] = "mj";
+    setcookie("user", "mj", time() + 86400, "/"); // Cookie expires in 1 day
+    echo "Session and cookie have been set.<br>";
+}
+?>
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Session and Cookie Demo</title>
+</head>
+
+<body>
+
+    <h2>Set Session and Cookie</h2>
+    <form method="post" action="">
+        <input type="submit" value="Set session and cookie">
+    </form>
+
+    <h3>Session and Cookie Information</h3>
+    <?php
+if (isset($_SESSION['username'])) {
+    echo "Session 'username' is: " . $_SESSION['username'] . "<br>";
+} else {
+    echo "Session 'username' is not set.<br>";
+}
+
+if (isset($_COOKIE['user'])) {
+    echo "Cookie 'user' is: " . $_COOKIE['user'] . "<br>";
+} else {
+    echo "Cookie 'user' is not set.<br>";
+}
+?>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<?php
+// Start the session
+session_start();
+
+// If the form is submitted
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Set a session variable
+    $_SESSION['username'] = $_POST['username'];
+
+    // Set a cookie that expires in 1 day (86400 seconds)
+    setcookie("user", $_POST['username'], time() + 86400, "/");
+
+    echo "Session and cookie have been set.<br><br>";
+}
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PHP Session and Cookie Example</title>
+</head>
+<body>
+
+<h2>Set Session and Cookie</h2>
+<form method="post" action="">
+    <label>Enter your name:</label>
+    <input type="text" name="username" required>
+    <input type="submit" value="Submit">
+</form>
+
+<h3>Session and Cookie Information</h3>
+<?php
+// Display session data
+if (isset($_SESSION['username'])) {
+    echo "Session 'username' is: " . $_SESSION['username'] . "<br>";
+} else {
+    echo "Session 'username' is not set.<br>";
+}
+
+// Display cookie data
+if (isset($_COOKIE['user'])) {
+    echo "Cookie 'user' is: " . $_COOKIE['user'] . "<br>";
+} else {
+    echo "Cookie 'user' is not set.<br>";
+}
+?>
+
+</body>
+</html>

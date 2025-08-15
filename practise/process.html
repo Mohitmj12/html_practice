@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Registration</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        input {
+            padding: 10px;
+            margin-bottom: 10px;
+            width: 300px;
+            display: block;
+        }
+
+        button {
+            padding: 10px 20px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Student Registration Form</h2>
+
+    <?php
+  // PHP block runs when form is submitted
+  if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // 1. Capture form data
+    $name   = $_POST['name'];
+    $email  = $_POST['email'];
+    $phone  = $_POST['phone'];
+    $course = $_POST['course'];
+
+    // 2. Database connection
+    $conn = mysqli_connect("localhost", "root", "", "studentdb");
+
+    // 3. Check connection
+    if (!$conn) {
+      die("<p class='error'>Connection failed: " . mysqli_connect_error() . "</p>");
+    }
+
+    // 4. Insert data
+    $sql = "INSERT INTO students (name, email, phone, course) VALUES ('$name', '$email', '$phone', '$course')";
+
+    if (mysqli_query($conn, $sql)) {
+      echo "<p class='success'>Registration successful!</p>";
+    } else {
+      echo "<p class='error'>Error: " . mysqli_error($conn) . "</p>";
+    }
+
+    // 5. Close connection
+    mysqli_close($conn);
+  }
+  ?>
+
+    <!-- 6. HTML Form -->
+    <form method="POST" action="">
+        <input type="text" name="name" placeholder="Enter your full name" required>
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <input type="text" name="phone" placeholder="Enter phone number">
+        <input type="text" name="course" placeholder="Enter course name">
+        <button type="submit">Register</button>
+    </form>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $name = $_POST['name'];
+    $email = $_POST['email'];
+    $password = $_POST['password'];
+    $address = $_POST['address'];
+    $mobile = $_POST['mobile'];
+    $pin = $_POST['pin'];
+    $rollno = $_POST['rollno'];
+
+    // Connect to MySQL database
+    $conn = new mysqli("localhost", "root", "", "mydb");
+
+    if ($conn->connect_error) {
+        die("Connection failed: " . $conn->connect_error);
+    }
+
+    // Insert into table
+    $sql = "INSERT INTO formlable (name, email, password, address, mobile, pin, rollno)
+            VALUES ('$name', '$email', '$password', '$address', '$mobile', '$pin', '$rollno')";
+
+    if ($conn->query($sql) === TRUE) {
+        echo "<p>Data inserted successfully!</p>";
+    } else {
+        echo "<p>Error: " . $conn->error . "</p>";
+    }
+
+    $conn->close();
+}
+?>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+</head>
+
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form method="POST" action="">
+        <table border="1" cellpadding="10">
+            <tr>
+                <td><label for="name">Name:</label></td>
+                <td><input type="text" name="name" id="name" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="email">Email:</label></td>
+                <td><input type="email" name="email" id="email" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="password">Password:</label></td>
+                <td><input type="password" name="password" id="password" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="address">Address:</label></td>
+                <td><input type="text" name="address" id="address" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="mobile">Mobile:</label></td>
+                <td><input type="text" name="mobile" id="mobile" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="pin">PIN:</label></td>
+                <td><input type="number" name="pin" id="pin" required></td>
+            </tr>
+
+            <tr>
+                <td><label for="rollno">Roll No:</label></td>
+                <td><input type="text" name="rollno" id="rollno" required></td>
+            </tr>
+
+            <tr>
+                <td colspan="2" style="text-align: center;">
+                    <button type="submit">Submit</button>
+                    <button type="reset">Reset</button>
+                </td>
+            </tr>
+        </table>
+    </form>
+
+</body>
+
+</html>
